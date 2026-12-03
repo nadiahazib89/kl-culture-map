@@ -1,0 +1,31 @@
+id,name,category,area,lat,lng,coord_status,activities,description,visitors_annual,visitors_year,visitors_source,visitors_source_url,website,last_updated,notes
+gmbb,GMBB,creative_hub,Bukit Bintang,3.1446,101.7057,approx,Art studios;Craft workshops;Hobby shops;Markets;Performances,"Creative community mall with 100+ artists, artisans and independent shops.",,,,,https://gmbb.com.my,2026-12-03,No public footfall figure found (Dec 2026).
+campus-ampang,The Campus Ampang,creative_hub,Ampang,3.1625,101.7545,approx,Dining;Independent retail;Kids activities;Talks & events,"Former International School of KL campus, adapted into a lifestyle hub with 80+ shops, an auditorium and a multipurpose hall.",,,,,,2026-12-03,Address listed as Jalan Kolam Air Lama (Ampang). Verify pin.
+weekend-workshop,The Weekend Workshop,indie_studio,Sea Park (PJ),3.1060,101.6235,approx,Art classes;Baking;Craft;Design workshops,Creative studio running weekend workshops for adults and children.,,,,,,2026-12-03,Listed at No 9 Jalan 21/12 Sea Park PJ. Verify pin.
+rexkl,REXKL,creative_hub,Jalan Sultan,3.1432,101.6977,approx,Exhibitions;Bookshop;Live music;Markets;Talks,Converted 1940s cinema turned cultural space.,,,,,,2026-12-03,
+kwai-chai-hong,Kwai Chai Hong,heritage_street,Chinatown,3.1428,101.6982,approx,Street art;Heritage walks;Photography,Restored heritage back lane with murals.,,,,,,2026-12-03,
+central-market,Central Market (Pasar Seni),heritage_street,Pasar Seni,3.1455,101.6955,approx,Crafts;Art stalls;Cultural performances,Art Deco market hall for Malaysian crafts and art.,,,,,,2026-12-03,
+petaling-street,Petaling Street,heritage_street,Chinatown,3.1436,101.6979,approx,Street market;Food;Heritage walks,Historic market street at the heart of Chinatown.,,,,,,2026-12-03,
+zhongshan,Zhongshan Building,creative_hub,Kampung Attap,3.1368,101.6936,approx,Galleries;Bookshops;Studios;Talks,Row of 1950s shophouses turned into an arts and culture hub.,,,,,,2026-12-03,
+dataran-merdeka,Dataran Merdeka,open_space,Dataran Merdeka,3.1478,101.6934,approx,Parades;Festivals;Car-free mornings;Heritage walks,Historic square in front of the Sultan Abdul Samad Building.,,,,,,2026-12-03,
+kl-city-gallery,Kuala Lumpur City Gallery,museum,Dataran Merdeka,3.1477,101.6943,approx,City model;Exhibitions;Souvenirs,Small gallery on the history and planning of Kuala Lumpur.,,,,,,2026-12-03,
+masjid-jamek-rol,River of Life (Masjid Jamek),open_space,Masjid Jamek,3.1490,101.6958,approx,Night light show;Riverside walks,The river confluence where the city began.,,,,,,2026-12-03,
+muzium-negara,Muzium Negara (National Museum),museum,Lake Gardens,3.1375,101.6876,approx,Exhibitions;School visits;Cultural events,The national history museum.,500000,2024,Malay Mail (deputy director quoted: more than 500k visitors in 2024),https://www.malaymail.com/news/malaysia/2025/06/26/too-much-history-too-little-room-muzium-negaras-quiet-struggle/181384,https://www.muziumnegara.gov.my,2026-12-03,"Reported as 'more than 500,000'. FMT (Nov 2025) reports 500k+ by Nov 2025."
+iamm,Islamic Arts Museum Malaysia,museum,Lake Gardens,3.1418,101.6898,approx,Exhibitions;Workshops;Talks;Library,Museum of Islamic decorative arts.,,,,,https://www.iamm.org.my,2026-12-03,
+perdana-botanical,Perdana Botanical Garden,open_space,Lake Gardens,3.1430,101.6845,approx,Running;Picnics;Concerts;Community events,The city's oldest large park.,,,,,,2026-12-03,
+bnm-museum,Bank Negara Museum & Art Gallery,museum,Bukit Perdana,3.1535,101.6930,approx,Exhibitions;Art collection;Workshops,Museum of money and the central bank's art collection.,,,,,,2026-12-03,
+klcc-park,KLCC Park,open_space,KLCC,3.1556,101.7137,approx,Jogging;Family outings;Fountain shows,Large urban park at the foot of the Petronas Towers.,,,,,,2026-12-03,
+dfp,Dewan Filharmonik Petronas,performing_arts,KLCC,3.1580,101.7117,approx,Orchestral concerts;Recitals;Family concerts,Concert hall and home of the Malaysian Philharmonic Orchestra.,,,,,https://www.dfp.com.my,2026-12-03,
+ilham,ILHAM Gallery,gallery,Jalan Binjai,3.1581,101.7166,approx,Exhibitions;Talks;Film screenings;Workshops,Public gallery for modern and contemporary Malaysian art.,,,,,https://www.ilhamgallery.com,2026-12-03,
+kraf-kl,Kompleks Kraf Kuala Lumpur,museum,Jalan Conlay,3.1530,101.7160,approx,Craft museum;Batik workshops;Artisan shops,National craft complex with craft museum and studios.,,,,,,2026-12-03,
+pavilion,Pavilion Kuala Lumpur,mall,Bukit Bintang,3.1490,101.7134,approx,Shopping;Seasonal events;Exhibitions,Major mall in the Bukit Bintang shopping belt.,,,,,,2026-12-03,
+jalan-alor,Jalan Alor,heritage_street,Bukit Bintang,3.1455,101.7086,approx,Street food;Night market,Night food street.,,,,,,2026-12-03,
+trx-park,TRX City Park,open_space,Tun Razak Exchange,3.1415,101.7185,approx,Rooftop park;Events;Family outings,Elevated park in the TRX financial district.,,,,,,2026-12-03,
+istana-budaya,Istana Budaya,performing_arts,Jalan Tun Razak,3.1735,101.7040,approx,Theatre;Musicals;Dance;Traditional performance,The national theatre.,,,,,https://www.istanabudaya.gov.my,2026-12-03,
+balai-seni,Balai Seni Negara (National Art Gallery),gallery,Jalan Tun Razak,3.1720,101.7030,approx,Exhibitions;Art competitions;Workshops,The national art gallery.,,,,,,2026-12-03,
+titiwangsa,Taman Tasik Titiwangsa,open_space,Titiwangsa,3.1790,101.7065,approx,Running;Boating;Community events,Lake park north of the city centre.,,,,,,2026-12-03,
+klpac,klpac (Kuala Lumpur Performing Arts Centre),performing_arts,Sentul,3.1840,101.6900,approx,Theatre;Dance;Music;Arts education,Performing arts centre in a converted railway warehouse in Sentul Park.,,,,,,2026-12-03,
+kampung-baru,Kampung Baru,heritage_street,Kampung Baru,3.1625,101.7030,approx,Malay food;Heritage walks;Ramadan bazaar,Traditional Malay settlement in the city centre.,,,,,,2026-12-03,
+chow-kit,Chow Kit Market,heritage_street,Chow Kit,3.1655,101.6985,approx,Wet market;Street food,The city's biggest wet market.,,,,,,2026-12-03,
+publika,Publika,mall,Solaris Dutamas,3.1710,101.6650,approx,Galleries;Weekend markets;Theatre (Black Box);Community events,Mall known for its arts programming and weekend markets.,,,,,,2026-12-03,
+apw-bangsar,APW Bangsar,creative_hub,Bangsar,3.1268,101.6735,approx,Cafes;Events;Co-working;Markets,Former printing works turned creative space.,,,,,,2026-12-03,
