@@ -9,6 +9,10 @@
  * GET   /exec  → returns only aggregate counts (never individual rows)
  */
 
+// Optional: paste your Google Sheet's ID here (the long code in its URL between /d/ and /edit).
+// Needed only if this script was NOT created from the Sheet itself (Extensions → Apps Script).
+const SPREADSHEET_ID = '';
+
 const SHEET_NAME = 'Responses';
 const FIELDS = ['age', 'profession', 'place', 'frequency', 'activity'];
 const HEADERS = ['submitted_at', ...FIELDS];
@@ -58,7 +62,10 @@ function doGet() {
 /* ---------- helpers ---------- */
 
 function getSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SPREADSHEET_ID
+    ? SpreadsheetApp.openById(SPREADSHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('No spreadsheet: set SPREADSHEET_ID at the top of the script.');
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
