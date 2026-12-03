@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -152,6 +152,9 @@
       <label class="span-2">What do you do there? <span class="muted">(optional)</span>
         <input name="activity" type="text" maxlength="120" placeholder="e.g. weekend markets, gigs, workshops">
       </label>
+      <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent span-2"><input type="checkbox" name="consent" required>
+        <span>I agree that my anonymous answers can be stored and shown as totals on this site. No names, emails or exact ages are collected.</span></label>
       <button type="submit" class="span-2">Add my answer</button>
       <p class="survey__note span-2" id="survey-note"></p>
     </form>
@@ -180,6 +183,7 @@
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/maplibre/maplibre-gl.js"></script>
   <script src="vendor/maplibre/leaflet-maplibre-gl.js"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

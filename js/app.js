@@ -1,5 +1,5 @@
 /* Where KL Gathers — v0.1
- * Everything is driven by data/places.csv (the master table).
+ * Everything is driven by the master table (data/places.csv, or a Google Sheet set in js/config.js).
  * Add a column there and it shows up in the table; show it in the tooltip/detail below.
  */
 
@@ -226,7 +226,13 @@ function initTable(places) {
     }).join("")}</tr>`).join("")}</tbody>`;
 }
 
-/* ---------- survey (v1: stored in this browser only) ---------- */
+/* ---------- survey ----------
+ * If KL_CONFIG.SURVEY_ENDPOINT is set, answers go to Google Sheets (via Apps Script)
+ * and the results shown are live totals from everyone.
+ * Otherwise answers stay in this browser only (handy for testing).
+ */
+
+const CFG = window.KL_CONFIG || {};
 
 function initSurvey(places) {
   const select = document.getElementById("survey-place");
@@ -239,44 +245,97 @@ function initSurvey(places) {
   other.value = "other"; other.textContent = "Somewhere else";
   select.appendChild(other);
 
-  const load = () => JSON.parse(localStorage.getItem(SURVEY_KEY) || "[]");
   const names = Object.fromEntries(places.map(p => [p.id, p.name]));
+  const note = document.getElementById("survey-note");
+  const form = document.getElementById("survey-form");
+  const button = form.querySelector("button");
+  const remote = Boolean(CFG.SURVEY_ENDPOINT);
 
-  function renderResults() {
-    const answers = load();
-    const out = document.getElementById("survey-results");
-    if (!answers.length) { out.innerHTML = ""; return; }
-    const counts = {};
-    answers.forEach(a => counts[a.place] = (counts[a.place] || 0) + 1);
-    const max = Math.max(...Object.values(counts));
-    out.innerHTML = `<h3 class="eyebrow">Answers so far (${answers.length})</h3>` +
-      Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([id, n]) => `
-        <div class="bar-row"><span>${esc(names[id] || "Somewhere else")}</span>
-        <div class="bar" style="width:${(n / max) * 100}%"></div><span>${n}</span></div>`).join("");
+  const loadLocal = () => { try { return JSON.parse(localStorage.getItem(SURVEY_KEY) || "[]"); } catch { return []; } };
+
+  function bars(title, counts, label = k => k) {
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    if (!entries.length) return "";
+    const max = Math.max(...entries.map(e => e[1]));
+    return `<h3 class="eyebrow">${esc(title)}</h3>` + entries.map(([k, n]) => `
+      <div class="bar-row"><span>${esc(label(k))}</span>
+      <div class="bar" style="width:${(n / max) * 100}%"></div><span>${n}</span></div>`).join("");
   }
 
-  document.getElementById("survey-form").addEventListener("submit", e => {
+  function render(summary) {
+    const out = document.getElementById("survey-results");
+    if (!summary || !summary.total) { out.innerHTML = ""; return; }
+    out.innerHTML =
+      `<p class="muted">${summary.total} answer${summary.total === 1 ? "" : "s"} so far${remote ? "" : " (this browser only)"}.</p>` +
+      bars("Most visited", summary.byPlace, k => names[k] || "Somewhere else") +
+      bars("Age groups", summary.byAge || {});
+  }
+
+  function localSummary() {
+    const a = loadLocal(), count = k => a.reduce((o, r) => (o[r[k]] = (o[r[k]] || 0) + 1, o), {});
+    return { total: a.length, byPlace: count("place"), byAge: count("age") };
+  }
+
+  function refresh() {
+    if (!remote) return render(localSummary());
+    fetch(CFG.SURVEY_ENDPOINT)
+      .then(r => r.json())
+      .then(render)
+      .catch(err => console.warn("Could not load survey totals", err));
+  }
+
+  form.addEventListener("submit", e => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.target));
+    const data = Object.fromEntries(new FormData(form));
+    data.consent = form.consent.checked ? "yes" : "no";
     data.submitted_at = new Date().toISOString();
-    // TODO(v2): send to a real backend (Google Sheets / Supabase) instead of localStorage.
-    localStorage.setItem(SURVEY_KEY, JSON.stringify([...load(), data]));
-    e.target.reset();
-    document.getElementById("survey-note").textContent = "Thank you. Your answer has been added.";
-    renderResults();
+
+    if (!remote) {
+      try { localStorage.setItem(SURVEY_KEY, JSON.stringify([...loadLocal(), data])); } catch {}
+      form.reset();
+      note.textContent = "Thank you. (Test mode: saved in this browser only.)";
+      return refresh();
+    }
+
+    button.disabled = true;
+    note.textContent = "Sending…";
+    // text/plain avoids a CORS preflight, which Apps Script can't answer.
+    // no-cors means we can't read the reply, so we confirm by re-reading the totals.
+    fetch(CFG.SURVEY_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data),
+    })
+      .then(() => {
+        form.reset();
+        note.textContent = "Thank you. Your answer has been added.";
+        setTimeout(refresh, 1500);
+      })
+      .catch(() => { note.textContent = "Sorry, that didn't send. Please check your connection and try again."; })
+      .finally(() => { button.disabled = false; });
   });
-  renderResults();
+
+  refresh();
 }
 
 /* ---------- boot ---------- */
 
-fetch("data/places.csv")
-  .then(r => r.text())
+function loadPlaces() {
+  const local = () => fetch("data/places.csv").then(r => r.text());
+  if (!CFG.PLACES_CSV_URL) return local();
+  // Master table from Google Sheets; fall back to the copy in the repo if it fails.
+  return fetch(CFG.PLACES_CSV_URL)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .catch(err => { console.warn("Sheet CSV failed, using data/places.csv", err); return local(); });
+}
+
+loadPlaces()
   .then(text => {
     const all = parseCSV(text);
     const places = all
       .map(p => ({ ...p, lat: parseFloat(p.lat), lng: parseFloat(p.lng) }))
-      .filter(p => !isNaN(p.lat) && !isNaN(p.lng));
+      .filter(p => p.id && !isNaN(p.lat) && !isNaN(p.lng));
     document.querySelectorAll(".js-total").forEach(el => el.textContent = places.length);
     document.querySelectorAll(".js-with-data").forEach(el => el.textContent = places.filter(hasVisitors).length);
     initStory(places);
@@ -286,5 +345,5 @@ fetch("data/places.csv")
   })
   .catch(err => {
     console.error(err);
-    document.getElementById("story-map").textContent = "Could not load data/places.csv. Run the site from a local server (see README).";
+    document.getElementById("story-map").textContent = "Could not load the places table. Run the site from a local server (see README).";
   });

@@ -20,6 +20,8 @@ To publish for free: drag the folder into **Netlify Drop**, or push it to GitHub
 |---|---|
 | `data/places.csv` | **The master table.** One row per place. Edit in Excel / Google Sheets, export as CSV. |
 | `index.html` | Page structure: hero → story (sticky map + steps) → explore → survey → data table |
+| `js/config.js` | Settings: Google Sheets links |
+| `google-apps-script/Code.gs` | Survey backend to paste into Google Sheets |
 | `js/app.js` | Reads the CSV and draws the maps, tooltips, filters, table and survey |
 | `css/style.css` | Design: colours, fonts and layout, all set at the top in `:root` |
 | `vendor/leaflet/` | The map library (Leaflet 1.9.4), saved locally |
@@ -41,6 +43,6 @@ Each `<article class="step">` in `index.html` has `data-focus="id1,id2,…"`. Wh
 
 ## Known limitations / roadmap
 
-1. **Survey answers are only stored in the visitor's own browser** (localStorage). Next step is a real backend (see below).
+1. Survey → Google Sheets and master table → Google Sheets: see [docs/google-sheets-setup.md](docs/google-sheets-setup.md). Until `js/config.js` is filled in, survey answers stay in the visitor's browser.
 2. All pins are **approximate**. Check each one on Google Maps and set `coord_status` to `verified`.
 3. Visitor figures: only Muzium Negara has a sourced figure so far.

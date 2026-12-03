@@ -117,6 +117,9 @@ code { font-size: .9em; background: #ebe7de; padding: 1px 5px; border-radius: 3p
 }
 .survey__form button:hover { background: var(--accent); }
 .span-2 { grid-column: span 2; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.survey__form label.consent { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--muted); }
+.survey__form label.consent input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
 .survey__note { color: var(--muted); font-size: 14px; margin: 0; min-height: 1.4em; }
 .survey__results { margin-top: 40px; max-width: 760px; }
 .bar-row { display: grid; grid-template-columns: 200px 1fr 36px; align-items: center; gap: 12px; font-size: 14px; margin: 6px 0; }
