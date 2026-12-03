@@ -15,8 +15,12 @@ const CATEGORIES = {
 };
 
 const KL_CENTER = [3.152, 101.700];
-const TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>';
+// Basemap: OpenFreeMap "Positron" vector style. Free, no API key, no account.
+// If it fails to load, we fall back to standard OpenStreetMap tiles.
+const BASEMAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
+const BASEMAP_ATTR = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
+const FALLBACK_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const FALLBACK_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const SURVEY_KEY = "klgathers.survey.v1";
 
 /* ---------- helpers ---------- */
@@ -79,7 +83,24 @@ function tooltipHTML(p) {
 
 function baseMap(el, opts = {}) {
   const map = L.map(el, { zoomControl: true, scrollWheelZoom: false, ...opts }).setView(KL_CENTER, 12);
-  L.tileLayer(TILE_URL, { attribution: TILE_ATTR, subdomains: "abcd", maxZoom: 19 }).addTo(map);
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack) return;
+    fellBack = true;
+    if (vector) map.removeLayer(vector);
+    L.tileLayer(FALLBACK_TILES, { attribution: FALLBACK_ATTR, maxZoom: 19 }).addTo(map).bringToBack();
+  };
+  let vector = null;
+  try {
+    vector = L.maplibreGL({ style: BASEMAP_STYLE, attribution: BASEMAP_ATTR }).addTo(map);
+    vector.getMaplibreMap().on("error", e => {
+      // Only fall back if the style itself can't load (not for a single missing tile).
+      if (!vector.getMaplibreMap().isStyleLoaded() && !vector.getMaplibreMap().loaded()) fallback();
+    });
+  } catch (err) {
+    console.warn("Vector basemap unavailable, using OSM tiles", err);
+    fallback();
+  }
   return map;
 }
 
