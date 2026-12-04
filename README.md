@@ -22,6 +22,7 @@ To publish for free: drag the folder into **Netlify Drop**, or push it to GitHub
 | `index.html` | Page structure: hero → story (sticky map + steps) → explore → survey → data table |
 | `js/config.js` | Settings: Google Sheets links |
 | `google-apps-script/Code.gs` | Survey backend to paste into Google Sheets |
+| `js/illomap.js` | The hand-drawn style SVG map (hero + survey results). Not to scale on purpose. |
 | `js/app.js` | Reads the CSV and draws the maps, tooltips, filters, table and survey |
 | `css/style.css` | Design: colours, fonts and layout, all set at the top in `:root` |
 | `vendor/leaflet/` | The map library (Leaflet 1.9.4), saved locally |

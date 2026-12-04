@@ -25,7 +25,9 @@ One Google Sheet can hold both:
 
 A **Responses** tab is created automatically with the first answer.
 
-**If you change Code.gs later:** Deploy → Manage deployments → ✏️ Edit → Version: **New version** → Deploy. That keeps the same URL.
+**When Code.gs is updated (e.g. new survey questions):** paste the new version over the old one, save, then redeploy as below. If the columns changed, the script automatically renames your old Responses tab (keeping its answers) and starts a fresh one.
+
+**To redeploy:** Deploy → Manage deployments → ✏️ Edit → Version: **New version** → Deploy. That keeps the same URL.
 
 ### Privacy notes
 - The website only ever reads **totals** (counts per place/age group). Individual rows stay private in your Sheet.

@@ -7,10 +7,10 @@
   <meta name="description" content="A scrollable map of the places in and around Kuala Lumpur's city centre where people gather for culture and community.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 
@@ -20,17 +20,21 @@
       <a href="#story">Story</a>
       <a href="#explore">Explore</a>
       <a href="#survey">Your KL</a>
+      <a href="#results">Results</a>
       <a href="#data">Data</a>
     </nav>
   </header>
 
   <!-- 1. HERO -->
   <section class="hero" id="top">
-    <p class="eyebrow">Kuala Lumpur · culture & community atlas</p>
-    <h1>Where does<br><em>KL gather?</em></h1>
-    <p class="lede">Museums and malls, old shophouses and new creative hubs, parks and back lanes.
-      A map of the places in and around the city centre where people come together.</p>
-    <a class="scroll-cue" href="#story">Scroll to begin ↓</a>
+    <div class="hero__text">
+      <p class="kicker">Kuala Lumpur · culture & community atlas</p>
+      <h1>Where does KL gather?</h1>
+      <p class="lede">Museums and malls, old shophouses and new creative hubs, parks and back lanes.
+        A map of the places in and around the city centre where people come together.</p>
+      <a class="scroll-cue" href="#story">Scroll to begin ↓</a>
+    </div>
+    <div class="hero__map illomap" id="hero-map"></div>
   </section>
 
   <!-- 2. SCROLLYTELLING: sticky map + steps -->
@@ -92,7 +96,7 @@
   <!-- 3. EXPLORE -->
   <section class="explore" id="explore">
     <div class="section-head">
-      <p class="eyebrow">Explore</p>
+      <p class="kicker">Explore</p>
       <h2>All places</h2>
       <p>Filter by type. Hover a dot for a summary; click for details and sources.</p>
     </div>
@@ -108,63 +112,82 @@
   <!-- 4. SURVEY -->
   <section class="survey" id="survey">
     <div class="section-head">
-      <p class="eyebrow">Your KL</p>
-      <h2>Where do <em>you</em> gather?</h2>
-      <p>Three short questions, no names. Answers help show who uses which places.</p>
+      <p class="kicker">Your KL</p>
+      <h2>Where do you gather?</h2>
+      <p>Ten quick questions, about two minutes. No names, emails or exact ages.</p>
     </div>
-    <form id="survey-form" class="survey__form">
-      <label>Age group
-        <select name="age" required>
+    <form id="survey-form" class="survey__form" novalidate>
+      <fieldset class="q q--half"><legend><span class="q__n">1</span>Age group</legend>
+        <select name="age" required aria-label="Age group">
           <option value="">Choose…</option>
           <option>Under 18</option><option>18–24</option><option>25–34</option>
           <option>35–44</option><option>45–54</option><option>55–64</option><option>65+</option>
         </select>
-      </label>
-      <label>What do you do?
-        <select name="profession" required>
+      </fieldset>
+      <fieldset class="q q--half"><legend><span class="q__n">2</span>What do you do?</legend>
+        <select name="profession" required aria-label="Profession">
           <option value="">Choose…</option>
-          <option>Student</option>
-          <option>Creative / arts / design</option>
-          <option>Tech / engineering</option>
-          <option>Business / finance</option>
-          <option>Education / research</option>
-          <option>Public sector</option>
-          <option>Healthcare</option>
-          <option>Retail / hospitality / services</option>
-          <option>Self-employed / freelancer</option>
-          <option>Homemaker / carer</option>
-          <option>Retired</option>
-          <option>Other</option>
+          <option>Student</option><option>Creative / arts / design</option><option>Tech / engineering</option>
+          <option>Business / finance</option><option>Education / research</option><option>Public sector</option>
+          <option>Healthcare</option><option>Retail / hospitality / services</option>
+          <option>Self-employed / freelancer</option><option>Homemaker / carer</option><option>Retired</option><option>Other</option>
         </select>
-      </label>
-      <label>Place you go to most
-        <select name="place" id="survey-place" required>
+      </fieldset>
+      <fieldset class="q q--half"><legend><span class="q__n">3</span>Where do you live?</legend>
+        <select name="home_area" id="q-home" required aria-label="Area you live in"><option value="">Choose your area…</option></select>
+        <p class="q__hint">Just the area, never your address.</p>
+      </fieldset>
+      <fieldset class="q q--half"><legend><span class="q__n">4</span>How often do you go to these places?</legend>
+        <select name="frequency" required aria-label="How often">
           <option value="">Choose…</option>
+          <option>Weekly or more</option><option>A few times a month</option><option>Monthly</option><option>A few times a year</option>
         </select>
-      </label>
-      <label>How often?
-        <select name="frequency" required>
-          <option value="">Choose…</option>
-          <option>Weekly or more</option><option>A few times a month</option>
-          <option>Monthly</option><option>A few times a year</option>
-        </select>
-      </label>
-      <label class="span-2">What do you do there? <span class="muted">(optional)</span>
-        <input name="activity" type="text" maxlength="120" placeholder="e.g. weekend markets, gigs, workshops">
-      </label>
+      </fieldset>
+      <fieldset class="q"><legend><span class="q__n">5</span>Which places do you go to most? <span class="q__hint">Pick up to 3</span></legend>
+        <div class="chips" id="q-places" data-name="places" data-max="3"></div>
+      </fieldset>
+      <fieldset class="q"><legend><span class="q__n">6</span>How do you usually get there? <span class="q__hint">Pick all that apply</span></legend>
+        <div class="chips" id="q-transport" data-name="transport"></div>
+      </fieldset>
+      <fieldset class="q"><legend><span class="q__n">7</span>Who do you usually go with? <span class="q__hint">Pick all that apply</span></legend>
+        <div class="chips" id="q-company" data-name="company"></div>
+      </fieldset>
+      <fieldset class="q"><legend><span class="q__n">8</span>What stops you going more often? <span class="q__hint">Pick all that apply</span></legend>
+        <div class="chips" id="q-barriers" data-name="barriers"></div>
+      </fieldset>
+      <fieldset class="q q--half"><legend><span class="q__n">9</span>What do you do there? <span class="q__hint">Optional</span></legend>
+        <input name="activity" type="text" maxlength="120" placeholder="e.g. weekend markets, gigs, workshops" aria-label="What you do there">
+      </fieldset>
+      <fieldset class="q q--half"><legend><span class="q__n">10</span>A place we missed? <span class="q__hint">Optional</span></legend>
+        <input name="suggestion" type="text" maxlength="120" placeholder="Name and area, e.g. Sentul Depot, Sentul" aria-label="Suggest a place">
+      </fieldset>
       <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent span-2"><input type="checkbox" name="consent" required>
-        <span>I agree that my anonymous answers can be stored and shown as totals on this site. No names, emails or exact ages are collected.</span></label>
-      <button type="submit" class="span-2">Add my answer</button>
-      <p class="survey__note span-2" id="survey-note"></p>
+      <label class="consent q"><input type="checkbox" name="consent" required>
+        <span>I agree that my anonymous answers can be stored and shown as totals on this site.</span></label>
+      <div class="q submit-row">
+        <button type="submit">Add my answers</button>
+        <p class="survey__note" id="survey-note" role="status"></p>
+      </div>
     </form>
-    <div class="survey__results" id="survey-results"></div>
+  </section>
+
+  <!-- 5. RESULTS -->
+  <section class="results" id="results">
+    <div class="section-head">
+      <p class="kicker">What people told us</p>
+      <h2 id="results-title">Where KL's visitors come from</h2>
+      <p id="results-sub">Answers appear here as they come in.</p>
+    </div>
+    <div class="results__map illomap" id="results-map"></div>
+    <p class="map-key"><span class="key-home"></span> where people live (size = number of people)
+      <span class="key-pin"></span> places they visit (size = mentions) <span class="key-flow"></span> who goes where</p>
+    <div class="charts" id="charts"></div>
   </section>
 
   <!-- 5. DATA / METHOD -->
   <section class="data" id="data">
     <div class="section-head">
-      <p class="eyebrow">Data & method</p>
+      <p class="kicker">Data & method</p>
       <h2>The master table</h2>
       <p>Every number on this site comes from one table, <code>data/places.csv</code>.
         Visitor figures are only shown when there is a named public source.
@@ -177,13 +200,14 @@
   </section>
 
   <footer class="footer">
-    <p>Where KL Gathers · v0.1 · Basemap: OpenFreeMap · © OpenMapTiles · Data © OpenStreetMap contributors</p>
+    <p>Where KL Gathers · v0.2 · Illustrated map is not to scale · Basemap: OpenFreeMap · © OpenMapTiles · Data © OpenStreetMap contributors</p>
   </footer>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/maplibre/maplibre-gl.js"></script>
   <script src="vendor/maplibre/leaflet-maplibre-gl.js"></script>
-  <script src="js/config.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/illomap.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
