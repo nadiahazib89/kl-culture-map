@@ -65,11 +65,11 @@ function markerStyle(p, { dim = false } = {}) {
   const filled = hasVisitors(p);
   return {
     radius: radiusFor(p),
-    color: filled ? INK : color,
+    color,
     weight: 2,
     fillColor: color,
-    fillOpacity: dim ? 0.06 : filled ? 0.9 : 0.25,
-    opacity: dim ? 0.2 : 1,
+    fillOpacity: dim ? 0.05 : filled ? 0.75 : 0.12,
+    opacity: dim ? 0.15 : 1,
   };
 }
 
@@ -439,7 +439,6 @@ loadPlaces()
     initStory(places);
     initExplore(places);
     initTable(places);
-    IlloMap.render(document.getElementById("hero-map"), { places, categories: CATEGORIES, mode: "places" });
     initSurvey(places, (summary, remote) => renderResults(places, summary, remote));
   })
   .catch(err => {
